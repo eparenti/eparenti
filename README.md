@@ -11,7 +11,7 @@
 ### GitHub activity
 
 <!-- contributions:start -->
-14,787 GitHub contributions in the last year across my two accounts (including 11,578 commits, 2,222 pull requests, 187 reviews, 760 issues), most of them in private repositories. Counted 2026-12-20.
+14,655 GitHub contributions in the last year across my two accounts (including 11,499 commits, 2,192 pull requests, 161 reviews, 763 issues), most of them in private repositories. Counted 2026-12-21.
 <!-- contributions:end -->
 
 ---
