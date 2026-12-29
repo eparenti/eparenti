@@ -12,10 +12,10 @@
 
 ### GitHub activity
 
-<img src="img/activity.svg" alt="14,748 contributions, 11,573 commits, 2,200 pull requests, 162 reviews, 772 issues" width="846">
+<img src="img/activity.svg" alt="14,681 contributions, 11,505 commits, 2,203 pull requests, 162 reviews, 772 issues" width="846">
 
 <!-- contributions:start -->
-14,748 GitHub contributions in the last year across my two accounts (including 11,573 commits, 2,200 pull requests, 162 reviews, 772 issues), most of them in private repositories. Counted 2026-12-29.
+14,681 GitHub contributions in the last year across my two accounts (including 11,505 commits, 2,203 pull requests, 162 reviews, 772 issues), most of them in private repositories. Counted 2026-12-29.
 <!-- contributions:end -->
 
 ---
