@@ -89,8 +89,6 @@ I am a member of the training organization's AI leadership group, helping shape 
 
 The code for these projects is private. The State column shows which ones will be open source once released.
 
-#### Not yet released
-
 | Project | The problem | The solution | State | More |
 |---|---|---|---|---|
 | **continuo**<br>*A complete build studio for people who build with AI* | One person with an AI agent can make a working program in an afternoon. A product needs more: research, design, review, testing, security, docs, a release, and support. In a company those are a dozen jobs. A solo builder has none of them. | continuo is a complete build studio for people who build with AI. You bring the ideas and your own agents and models. It supplies a full team of roles copied from real jobs, the order work runs in from the first idea to the release and after, the checks on each step, cost control, and one page where you make the decisions. | **Active development**<br>Open source once released | [product overview](https://eparenti.github.io/products/continuo.html) · [technical overview](https://eparenti.github.io/products/continuo-guide.html) |
@@ -98,7 +96,13 @@ The code for these projects is private. The State column shows which ones will b
 | **Mekku**<br>*See how everyday systems work and find out why they fail* | When a car cranks slowly or a dishwasher leaves water behind, several causes can look the same. A beginner can't tell which check would settle it, and may pay for a part that wasn't the problem. | Mekku teaches adults how everyday and skilled-trade systems work. You watch a simplified system run, change one part, and find the check that tells two likely causes apart. If a check can't separate them, Mekku shows why and suggests one that can. It covers a slow-cranking car, a water tank, and a dishwasher, in five languages. It teaches how to reason about a fault and does not diagnose real equipment. | **Active development**<br>Open source once released | |
 | **egon**<br>*Run builds and reviews by AI agents as workflows that survive a restart* | A long AI agent build loses its place after a restart, a blocker, or a hand-off. Reviewers check the builder's own summary, and the person in charge can't see where the project stands. | egon keeps the person in charge of a multi-agent build. It tracks every build and review as a workflow that survives restarts. Each hand-off carries the goal and the proof expected, so reviewers check against that contract. Guardrails block secrets, destructive commands, and changes to protected paths before any agent starts. | Paused<br>Code not public | [product overview](https://eparenti.github.io/products/egon.html) |
 
-#### Internal to Red Hat
+---
+
+### Internal to Red Hat
+
+The code for these projects is internal to Red Hat.
+
+#### Cutting AI costs
 
 | Project | The problem | The solution | State | More |
 |---|---|---|---|---|
