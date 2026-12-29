@@ -22,20 +22,22 @@ FIELDS = (
     "totalIssueContributions",
 )
 LABELS = ("contributions", "commits", "pull requests", "reviews", "issues")
-# Each digit is seven rows of five pixels.
+# Each digit is seven rows of six pixels. The comma is three pixels wide and hangs one row lower.
 PIXELS = {
-    "0": (0x0E, 0x11, 0x13, 0x15, 0x19, 0x11, 0x0E),
-    "1": (0x04, 0x0C, 0x04, 0x04, 0x04, 0x04, 0x0E),
-    "2": (0x0E, 0x11, 0x01, 0x02, 0x04, 0x08, 0x1F),
-    "3": (0x1F, 0x02, 0x04, 0x02, 0x01, 0x11, 0x0E),
-    "4": (0x02, 0x06, 0x0A, 0x12, 0x1F, 0x02, 0x02),
-    "5": (0x1F, 0x10, 0x1E, 0x01, 0x01, 0x11, 0x0E),
-    "6": (0x06, 0x08, 0x10, 0x1E, 0x11, 0x11, 0x0E),
-    "7": (0x1F, 0x01, 0x02, 0x04, 0x08, 0x08, 0x08),
-    "8": (0x0E, 0x11, 0x11, 0x0E, 0x11, 0x11, 0x0E),
-    "9": (0x0E, 0x11, 0x11, 0x0F, 0x01, 0x02, 0x0C),
-    ",": (0x00, 0x00, 0x00, 0x00, 0x0C, 0x04, 0x08),
+    "0": (0x1E, 0x33, 0x33, 0x33, 0x33, 0x33, 0x1E),
+    "1": (0x0C, 0x1C, 0x0C, 0x0C, 0x0C, 0x0C, 0x1E),
+    "2": (0x1E, 0x33, 0x03, 0x06, 0x0C, 0x18, 0x3F),
+    "3": (0x3F, 0x06, 0x0C, 0x06, 0x03, 0x33, 0x1E),
+    "4": (0x06, 0x0E, 0x1E, 0x36, 0x3F, 0x06, 0x06),
+    "5": (0x3F, 0x30, 0x3E, 0x03, 0x03, 0x33, 0x1E),
+    "6": (0x0E, 0x18, 0x30, 0x3E, 0x33, 0x33, 0x1E),
+    "7": (0x3F, 0x03, 0x06, 0x0C, 0x18, 0x18, 0x18),
+    "8": (0x1E, 0x33, 0x33, 0x1E, 0x33, 0x33, 0x1E),
+    "9": (0x1E, 0x33, 0x33, 0x1F, 0x03, 0x06, 0x1C),
+    ",": (0x00, 0x00, 0x00, 0x00, 0x00, 0x03, 0x03, 0x06),
 }
+# Panel, number and label colors for each GitHub theme.
+THEMES = {"light": ("#eff3fb", "#2f55d4", "#53617b"), "dark": ("#161d2b", "#7cc7ff", "#93a1ba")}
 PANEL_ALT = re.compile(r'(<img src="img/activity\.svg" alt=")[^"]*(")')
 QUERY = """
 query {
@@ -99,38 +101,45 @@ def fetch_counts(account, token):
     return counts, period
 
 
-def pixel_text(x, y, text):
+def pixel_text(x, y, text, color):
     """Return an SVG path that draws digits and commas as 3 px blocks."""
     size, path = 3, ""
-    for index, character in enumerate(text):
+    for character in text:
+        columns = 3 if character == "," else 6
         for row, bits in enumerate(PIXELS[character]):
-            for run in re.finditer("1+", f"{bits:05b}"):
-                left = x + (index * 6 + run.start()) * size
-                width = len(run[0]) * size
-                path += f"M{left} {y + row * size}h{width}v{size}h-{width}z"
-    return f'<path fill="#eef2f6" shape-rendering="crispEdges" d="{path}"/>'
+            for run in re.finditer("1+", f"{bits:0{columns}b}"):
+                path += f"M{x + run.start() * size} {y + row * size}h{len(run[0]) * size}v{size}h-{len(run[0]) * size}z"
+        x += (columns + 1) * size
+    return f'<path fill="{color}" shape-rendering="crispEdges" d="{path}"/>'
 
 
-def activity_panel(values, *, small=False):
-    """Draw the activity panel shown above the paragraph. The small one is for phones."""
-    width, height = (412, 226) if small else (846, 92)
+def activity_panel(values, *, small=False, theme="light"):
+    """Draw the activity panel. The small one is for phones."""
+    surface, number, muted = THEMES[theme]
+    width, height = (412, 226) if small else (846, 108)
     if small:
-        places = [(24, 24), (218, 24), (24, 92), (218, 92), (24, 160)]
+        places = [(24, 26), (218, 26), (24, 92), (218, 92), (24, 158)]
     else:
-        places = [(40 + index * 162, 25) for index in range(len(LABELS))]
-    label_drop = 42 if small else 45
+        places = [(40 + index * 160, 30) for index in range(len(LABELS))]
     font = "-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans,Helvetica,Arial,sans-serif"
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" '
         f'role="img" aria-label="Contribution counts for the last year" font-family="{font}">',
-        '<path shape-rendering="crispEdges" fill="#0b1016" stroke="#2b3643" stroke-width="2" '
-        f'd="M8 1H{width - 8}V4H{width - 4}V8H{width - 1}V{height - 8}H{width - 4}V{height - 4}H{width - 8}'
-        f'V{height - 1}H8V{height - 4}H4V{height - 8}H1V8H4V4H8Z"/>',
+        f'<rect width="{width}" height="{height}" rx="16" fill="{surface}"/>',
     ]
     for (x, y), value, label in zip(places, values, LABELS):
-        parts.append(pixel_text(x, y, f"{value:,}"))
-        parts.append(f'<text x="{x}" y="{y + label_drop}" font-size="15" fill="#c3ccd5">{label}</text>')
+        parts.append(pixel_text(x, y, f"{value:,}", number))
+        parts.append(f'<text x="{x}" y="{y + 44}" font-size="15" fill="{muted}">{label}</text>')
     return "".join(parts) + "</svg>\n"
+
+
+def activity_images(values):
+    """Return every version of the panel by file name."""
+    return {
+        f"activity{'-small' if small else ''}{'-dark' if theme == 'dark' else ''}.svg":
+            activity_panel(values, small=small, theme=theme)
+        for small in (False, True) for theme in THEMES
+    }
 
 
 def update(readme, today, *, check=False):
@@ -152,12 +161,8 @@ def update(readme, today, *, check=False):
     counts = [result[0] for result in results]
     totals = {field: sum(account[field] for account in counts) for field in (*FIELDS, "total")}
     paragraph = (
-        f"{totals['total']:,} GitHub contributions in the last year across my two accounts "
-        f"(including {totals['totalCommitContributions']:,} commits, "
-        f"{totals['totalPullRequestContributions']:,} pull requests, "
-        f"{totals['totalPullRequestReviewContributions']:,} reviews, "
-        f"{totals['totalIssueContributions']:,} issues), most of them in private repositories. "
-        f"Counted {today.isoformat()}."
+        "<sub>Added up across my two GitHub accounts for the last year. "
+        f"Most of it is in private repositories. Counted {today.isoformat()}.</sub>"
     )
     updated = before + START + "\n" + paragraph + "\n" + END + after
     values = [totals["total"], *(totals[field] for field in FIELDS)]
@@ -167,16 +172,16 @@ def update(readme, today, *, check=False):
         if panels:
             images = readme.parent / "img"
             images.mkdir(exist_ok=True)
-            (images / "activity.svg").write_text(activity_panel(values))
-            (images / "activity-small.svg").write_text(activity_panel(values, small=True))
+            for name, source in activity_images(values).items():
+                (images / name).write_text(source)
         readme.write_text(updated)
-    print(paragraph)
+    print(f"{alt}\n{paragraph}")
     return updated != original
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true", help="Show the new paragraph without writing it")
+    parser.add_argument("--check", action="store_true", help="Show the new counts without writing it")
     args = parser.parse_args()
     readme = Path(__file__).resolve().parents[1] / "README.md"
     try:

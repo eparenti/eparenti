@@ -35,9 +35,8 @@ class ContributionUpdateTests(unittest.TestCase):
             self.assertTrue(updater.update(self.readme, self.today))
             self.assertFalse(updater.update(self.readme, self.today))
         expected = (
-            "40 GitHub contributions in the last year across my two accounts "
-            "(including 20 commits, 6 pull requests, 2 reviews, 4 issues), "
-            "most of them in private repositories. Counted 2026-11-17."
+            "<sub>Added up across my two GitHub accounts for the last year. "
+            "Most of it is in private repositories. Counted 2026-11-17.</sub>"
         )
         self.assertEqual(self.readme.read_text(), self.original.replace("Old counts", expected))
 
@@ -54,21 +53,25 @@ class ContributionUpdateTests(unittest.TestCase):
             'alt="40 contributions, 20 commits, 6 pull requests, 2 reviews, 4 issues" width="846"',
             self.readme.read_text(),
         )
-        for image, places in (
-            (panel, [(40, 25), (202, 25), (364, 25), (526, 25), (688, 25)]),
-            (panel.with_name("activity-small.svg"), [(24, 24), (218, 24), (24, 92), (218, 92), (24, 160)]),
+        wide = [(40, 30), (200, 30), (360, 30), (520, 30), (680, 30)]
+        narrow = [(24, 26), (218, 26), (24, 92), (218, 92), (24, 158)]
+        for name, places, theme in (
+            ("activity.svg", wide, "light"),
+            ("activity-dark.svg", wide, "dark"),
+            ("activity-small.svg", narrow, "light"),
+            ("activity-small-dark.svg", narrow, "dark"),
         ):
-            source = image.read_text()
+            source = panel.with_name(name).read_text()
             labels = [node.text for node in ElementTree.fromstring(source).iter("{http://www.w3.org/2000/svg}text")]
             self.assertEqual(labels, list(updater.LABELS))
             for (x, y), number in zip(places, ("40", "20", "6", "2", "4")):
-                self.assertIn(updater.pixel_text(x, y, number), source)
+                self.assertIn(updater.pixel_text(x, y, number, updater.THEMES[theme][1]), source)
 
     def test_every_digit_can_be_drawn(self):
-        drawings = {updater.pixel_text(0, 0, character) for character in "0123456789,"}
+        drawings = {updater.pixel_text(0, 0, character, "#000") for character in "0123456789,"}
         self.assertEqual(len(drawings), 11)
-        for small in (False, True):
-            ElementTree.fromstring(updater.activity_panel([1234567890, 0, 98, 7, 6], small=small))
+        for source in updater.activity_images([1234567890, 0, 98, 7, 6]).values():
+            ElementTree.fromstring(source)
 
     def test_panel_is_unchanged_by_preview_or_failure(self):
         panel = self.add_panel()
