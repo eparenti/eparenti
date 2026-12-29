@@ -16,7 +16,7 @@
 <sub>Added up across my two GitHub accounts for the last year. Most of it is in private repositories. Counted 2026-12-29.</sub>
 <!-- contributions:end -->
 
-<picture><source media="(max-width: 600px) and (prefers-color-scheme:dark)" srcset="img/activity-small-dark.svg"><source media="(max-width: 600px)" srcset="img/activity-small.svg"><source media="(prefers-color-scheme: dark)" srcset="img/activity-dark.svg"><img src="img/activity.svg" alt="14,696 contributions, 11,512 commits, 2,207 pull requests, 162 reviews, 775 issues" width="846"></picture>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme:dark)" srcset="img/activity-small-dark.svg"><source media="(max-width: 600px)" srcset="img/activity-small.svg"><source media="(prefers-color-scheme: dark)" srcset="img/activity-dark.svg"><img src="img/activity.svg" alt="14,702 contributions, 11,517 commits, 2,208 pull requests, 162 reviews, 775 issues" width="846"></picture>
 
 ---
 
