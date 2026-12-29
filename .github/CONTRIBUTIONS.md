@@ -1,7 +1,8 @@
 # Contribution updates
 
 The workflow updates the marked paragraph in `README.md` each day at 05:23 UTC.
-It also redraws `img/activity.svg` and its text description from the same counts.
+It also redraws `img/activity.svg`, the phone version `img/activity-small.svg`, and their text
+description from the same counts.
 GitHub can delay scheduled runs. You can also run **Update contribution counts**
 from the Actions tab.
 

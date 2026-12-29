@@ -1,4 +1,4 @@
-<img src="img/header.svg" alt="Courses, designed and developed at Red Hat. Products, from idea to launch. Tools, for working with AI agents. Drawn as three tracks of a drum pattern that land together on one beat." width="846">
+<picture><source media="(max-width: 600px)" srcset="img/header-small.svg"><img src="img/header.svg" alt="Courses, designed and developed at Red Hat. Products, from idea to launch. Tools, for working with AI agents. Drawn as three tracks of a drum pattern that land together on one beat." width="846"></picture>
 
 **At Red Hat**, I design and guide the development of Ansible Automation Platform courses, and have been a developer on other Red Hat courses such as Ceph, RHEL, and OpenShift Virtualization.
 
@@ -12,7 +12,7 @@
 
 ### GitHub activity
 
-<img src="img/activity.svg" alt="14,681 contributions, 11,505 commits, 2,203 pull requests, 162 reviews, 772 issues" width="846">
+<picture><source media="(max-width: 600px)" srcset="img/activity-small.svg"><img src="img/activity.svg" alt="14,681 contributions, 11,505 commits, 2,203 pull requests, 162 reviews, 772 issues" width="846"></picture>
 
 <!-- contributions:start -->
 14,681 GitHub contributions in the last year across my two accounts (including 11,505 commits, 2,203 pull requests, 162 reviews, 772 issues), most of them in private repositories. Counted 2026-12-29.
@@ -37,13 +37,14 @@ I am a member of the training organization's AI leadership group, helping shape 
 
 ### Highlighted Projects
 
-<img src="img/maturity.svg" alt="Maturity stages, lowest to highest. Preview: works, still being tested, expect changes. Early release: first public versions. Beta: ready for teams to try. Stable: safe to depend on." width="828">
 <a href="https://github.com/usabl-dev/usabl"><img src="img/card-usabl.svg" alt="usabl. Maturity: Beta. Find accessibility barriers in a code change and fix them before it ships. Winner, Red Hat Innovation Days 2026." width="412"></a>
 <a href="https://github.com/ostinato-forge/ambara"><img src="img/card-ambara.svg" alt="ambara. Maturity: Beta. Give AI coding agents project memory that lasts between sessions. Plain Markdown files in git." width="412"></a>
 <a href="https://github.com/ostinato-forge/agent-collab"><img src="img/card-agent-collab.svg" alt="agent-collab. Maturity: Beta. Let AI coding agents work together on one project. Claude and Codex." width="412"></a>
 <a href="https://github.com/converg-collections/converg.verify"><img src="img/card-converg.svg" alt="converg. Maturity: Early release. Verify network changes made with Ansible on the devices themselves. Cisco IOS-XE, Arista EOS, OpenShift." width="412"></a>
 <a href="https://github.com/teamctx/teamctx"><img src="img/card-teamctx.svg" alt="teamctx. Maturity: Early release. See what your team changed before you or your agent edit a file. Open pull requests, failing checks." width="412"></a>
 <a href="https://github.com/job-assistant-kit/job-assistant"><img src="img/card-job-assistant.svg" alt="job-assistant. Maturity: Preview. Automate repeatable job tasks with an assistant that learns your job. Results stay drafts until you send them." width="412"></a>
+
+<sub>**Maturity**, lowest to highest. Preview: works, still being tested, expect changes. Early release: first public versions. Beta: ready for teams to try. Stable: safe to depend on.</sub>
 
 ---
 

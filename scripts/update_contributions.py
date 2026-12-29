@@ -22,6 +22,20 @@ FIELDS = (
     "totalIssueContributions",
 )
 LABELS = ("contributions", "commits", "pull requests", "reviews", "issues")
+# Each digit is seven rows of five pixels.
+PIXELS = {
+    "0": (0x0E, 0x11, 0x13, 0x15, 0x19, 0x11, 0x0E),
+    "1": (0x04, 0x0C, 0x04, 0x04, 0x04, 0x04, 0x0E),
+    "2": (0x0E, 0x11, 0x01, 0x02, 0x04, 0x08, 0x1F),
+    "3": (0x1F, 0x02, 0x04, 0x02, 0x01, 0x11, 0x0E),
+    "4": (0x02, 0x06, 0x0A, 0x12, 0x1F, 0x02, 0x02),
+    "5": (0x1F, 0x10, 0x1E, 0x01, 0x01, 0x11, 0x0E),
+    "6": (0x06, 0x08, 0x10, 0x1E, 0x11, 0x11, 0x0E),
+    "7": (0x1F, 0x01, 0x02, 0x04, 0x08, 0x08, 0x08),
+    "8": (0x0E, 0x11, 0x11, 0x0E, 0x11, 0x11, 0x0E),
+    "9": (0x0E, 0x11, 0x11, 0x0F, 0x01, 0x02, 0x0C),
+    ",": (0x00, 0x00, 0x00, 0x00, 0x0C, 0x04, 0x08),
+}
 PANEL_ALT = re.compile(r'(<img src="img/activity\.svg" alt=")[^"]*(")')
 QUERY = """
 query {
@@ -85,18 +99,37 @@ def fetch_counts(account, token):
     return counts, period
 
 
-def activity_panel(values):
-    """Draw the activity panel shown above the paragraph."""
+def pixel_text(x, y, text):
+    """Return an SVG path that draws digits and commas as 3 px blocks."""
+    size, path = 3, ""
+    for index, character in enumerate(text):
+        for row, bits in enumerate(PIXELS[character]):
+            for run in re.finditer("1+", f"{bits:05b}"):
+                left = x + (index * 6 + run.start()) * size
+                width = len(run[0]) * size
+                path += f"M{left} {y + row * size}h{width}v{size}h-{width}z"
+    return f'<path fill="#eef2f6" shape-rendering="crispEdges" d="{path}"/>'
+
+
+def activity_panel(values, *, small=False):
+    """Draw the activity panel shown above the paragraph. The small one is for phones."""
+    width, height = (412, 226) if small else (846, 92)
+    if small:
+        places = [(24, 24), (218, 24), (24, 92), (218, 92), (24, 160)]
+    else:
+        places = [(40 + index * 162, 25) for index in range(len(LABELS))]
+    label_drop = 42 if small else 45
     font = "-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans,Helvetica,Arial,sans-serif"
     parts = [
-        '<svg xmlns="http://www.w3.org/2000/svg" width="846" height="92" viewBox="0 0 846 92" role="img" '
-        f'aria-label="Contribution counts for the last year" font-family="{font}">',
-        '<rect x=".5" y=".5" width="845" height="91" rx="6" fill="#0b1016" stroke="#2b3643"/>',
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" '
+        f'role="img" aria-label="Contribution counts for the last year" font-family="{font}">',
+        '<path shape-rendering="crispEdges" fill="#0b1016" stroke="#2b3643" stroke-width="2" '
+        f'd="M8 1H{width - 8}V4H{width - 4}V8H{width - 1}V{height - 8}H{width - 4}V{height - 4}H{width - 8}'
+        f'V{height - 1}H8V{height - 4}H4V{height - 8}H1V8H4V4H8Z"/>',
     ]
-    for index, (value, label) in enumerate(zip(values, LABELS)):
-        x = 40 + index * 162
-        parts.append(f'<text x="{x}" y="46" font-size="28" font-weight="700" fill="#eef2f6">{value:,}</text>')
-        parts.append(f'<text x="{x}" y="70" font-size="14" font-weight="400" fill="#a5b1bd">{label}</text>')
+    for (x, y), value, label in zip(places, values, LABELS):
+        parts.append(pixel_text(x, y, f"{value:,}"))
+        parts.append(f'<text x="{x}" y="{y + label_drop}" font-size="15" fill="#c3ccd5">{label}</text>')
     return "".join(parts) + "</svg>\n"
 
 
@@ -132,9 +165,10 @@ def update(readme, today, *, check=False):
     updated, panels = PANEL_ALT.subn(lambda match: match[1] + alt + match[2], updated)
     if not check and updated != original:
         if panels:
-            panel = readme.parent / "img" / "activity.svg"
-            panel.parent.mkdir(exist_ok=True)
-            panel.write_text(activity_panel(values))
+            images = readme.parent / "img"
+            images.mkdir(exist_ok=True)
+            (images / "activity.svg").write_text(activity_panel(values))
+            (images / "activity-small.svg").write_text(activity_panel(values, small=True))
         readme.write_text(updated)
     print(paragraph)
     return updated != original

@@ -54,8 +54,21 @@ class ContributionUpdateTests(unittest.TestCase):
             'alt="40 contributions, 20 commits, 6 pull requests, 2 reviews, 4 issues" width="846"',
             self.readme.read_text(),
         )
-        texts = [node.text for node in ElementTree.parse(panel).iter("{http://www.w3.org/2000/svg}text")]
-        self.assertEqual(texts, ["40", "contributions", "20", "commits", "6", "pull requests", "2", "reviews", "4", "issues"])
+        for image, places in (
+            (panel, [(40, 25), (202, 25), (364, 25), (526, 25), (688, 25)]),
+            (panel.with_name("activity-small.svg"), [(24, 24), (218, 24), (24, 92), (218, 92), (24, 160)]),
+        ):
+            source = image.read_text()
+            labels = [node.text for node in ElementTree.fromstring(source).iter("{http://www.w3.org/2000/svg}text")]
+            self.assertEqual(labels, list(updater.LABELS))
+            for (x, y), number in zip(places, ("40", "20", "6", "2", "4")):
+                self.assertIn(updater.pixel_text(x, y, number), source)
+
+    def test_every_digit_can_be_drawn(self):
+        drawings = {updater.pixel_text(0, 0, character) for character in "0123456789,"}
+        self.assertEqual(len(drawings), 11)
+        for small in (False, True):
+            ElementTree.fromstring(updater.activity_panel([1234567890, 0, 98, 7, 6], small=small))
 
     def test_panel_is_unchanged_by_preview_or_failure(self):
         panel = self.add_panel()
