@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
+import re
 import sys
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
@@ -20,6 +21,8 @@ FIELDS = (
     "totalPullRequestReviewContributions",
     "totalIssueContributions",
 )
+LABELS = ("contributions", "commits", "pull requests", "reviews", "issues")
+PANEL_ALT = re.compile(r'(<img src="img/activity\.svg" alt=")[^"]*(")')
 QUERY = """
 query {
   viewer {
@@ -82,6 +85,21 @@ def fetch_counts(account, token):
     return counts, period
 
 
+def activity_panel(values):
+    """Draw the activity panel shown above the paragraph."""
+    font = "-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans,Helvetica,Arial,sans-serif"
+    parts = [
+        '<svg xmlns="http://www.w3.org/2000/svg" width="846" height="92" viewBox="0 0 846 92" role="img" '
+        f'aria-label="Contribution counts for the last year" font-family="{font}">',
+        '<rect x=".5" y=".5" width="845" height="91" rx="6" fill="#0b1016" stroke="#2b3643"/>',
+    ]
+    for index, (value, label) in enumerate(zip(values, LABELS)):
+        x = 40 + index * 162
+        parts.append(f'<text x="{x}" y="46" font-size="28" font-weight="700" fill="#eef2f6">{value:,}</text>')
+        parts.append(f'<text x="{x}" y="70" font-size="14" font-weight="400" fill="#a5b1bd">{label}</text>')
+    return "".join(parts) + "</svg>\n"
+
+
 def update(readme, today, *, check=False):
     original = readme.read_text()
     if original.count(START) != 1 or original.count(END) != 1:
@@ -109,7 +127,14 @@ def update(readme, today, *, check=False):
         f"Counted {today.isoformat()}."
     )
     updated = before + START + "\n" + paragraph + "\n" + END + after
+    values = [totals["total"], *(totals[field] for field in FIELDS)]
+    alt = ", ".join(f"{value:,} {label}" for value, label in zip(values, LABELS))
+    updated, panels = PANEL_ALT.subn(lambda match: match[1] + alt + match[2], updated)
     if not check and updated != original:
+        if panels:
+            panel = readme.parent / "img" / "activity.svg"
+            panel.parent.mkdir(exist_ok=True)
+            panel.write_text(activity_panel(values))
         readme.write_text(updated)
     print(paragraph)
     return updated != original

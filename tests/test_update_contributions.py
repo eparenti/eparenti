@@ -7,6 +7,7 @@ from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import MagicMock, patch
+from xml.etree import ElementTree
 
 from scripts import update_contributions as updater
 
@@ -39,6 +40,32 @@ class ContributionUpdateTests(unittest.TestCase):
             "most of them in private repositories. Counted 2026-11-17."
         )
         self.assertEqual(self.readme.read_text(), self.original.replace("Old counts", expected))
+
+    def add_panel(self):
+        self.original = '<img src="img/activity.svg" alt="old counts" width="846">\n' + self.original
+        self.readme.write_text(self.original)
+        return self.readme.parent / "img" / "activity.svg"
+
+    def test_panel_and_description_match_the_paragraph(self):
+        panel = self.add_panel()
+        with patch.object(updater, "fetch_counts", return_value=self.result):
+            self.assertTrue(updater.update(self.readme, self.today))
+        self.assertIn(
+            'alt="40 contributions, 20 commits, 6 pull requests, 2 reviews, 4 issues" width="846"',
+            self.readme.read_text(),
+        )
+        texts = [node.text for node in ElementTree.parse(panel).iter("{http://www.w3.org/2000/svg}text")]
+        self.assertEqual(texts, ["40", "contributions", "20", "commits", "6", "pull requests", "2", "reviews", "4", "issues"])
+
+    def test_panel_is_unchanged_by_preview_or_failure(self):
+        panel = self.add_panel()
+        with patch.object(updater, "fetch_counts", return_value=self.result):
+            updater.update(self.readme, self.today, check=True)
+        with patch.object(updater, "fetch_counts", side_effect=ValueError("API failed")):
+            with self.assertRaisesRegex(ValueError, "API failed"):
+                updater.update(self.readme, self.today)
+        self.assertFalse(panel.exists())
+        self.assertEqual(self.readme.read_text(), self.original)
 
     def test_second_account_failure_preserves_previous_paragraph(self):
         with patch.object(updater, "fetch_counts", side_effect=[self.result, ValueError("API failed")]):
