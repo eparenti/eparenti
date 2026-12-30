@@ -1,4 +1,4 @@
-<picture><source media="(max-width: 600px) and (prefers-color-scheme:dark)" srcset="img/header-small-dark.svg"><source media="(max-width: 600px)" srcset="img/header-small.svg"><source media="(prefers-color-scheme: dark)" srcset="img/header-dark.svg"><img src="img/header.svg" alt="Ed Parenti. Courses, designed and developed at Red Hat. Products, from idea to launch. Tools, for working with AI agents. The sound wave is nine seconds of me playing percussion." width="846"></picture>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme:dark)" srcset="img/header-small-dark.svg"><source media="(max-width: 600px)" srcset="img/header-small.svg"><source media="(prefers-color-scheme: dark)" srcset="img/header-dark.svg"><img src="img/header.svg" alt="Courses, designed and developed at Red Hat. Products, from idea to launch. Tools, for working with AI agents. The sound wave is nine seconds of me playing percussion." width="846"></picture>
 
 **At Red Hat**, I design and guide the development of Ansible Automation Platform courses, and have been a developer on other Red Hat courses such as Ceph, RHEL, and OpenShift Virtualization.
 
