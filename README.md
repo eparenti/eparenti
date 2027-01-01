@@ -13,10 +13,10 @@
 ### GitHub activity
 
 <!-- contributions:start -->
-<sub>Added up across my two GitHub accounts for the last year. Most of it is in private repositories. Counted 2026-12-31.</sub>
+<sub>Added up across my two GitHub accounts for the last year. Most of it is in private repositories. Counted 2027-01-01.</sub>
 <!-- contributions:end -->
 
-<picture><source media="(max-width: 600px) and (prefers-color-scheme:dark)" srcset="img/activity-small-dark.svg"><source media="(max-width: 600px)" srcset="img/activity-small.svg"><source media="(prefers-color-scheme: dark)" srcset="img/activity-dark.svg"><img src="img/activity.svg" alt="14,727 contributions, 11,530 commits, 2,213 pull requests, 162 reviews, 782 issues" width="846"></picture>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme:dark)" srcset="img/activity-small-dark.svg"><source media="(max-width: 600px)" srcset="img/activity-small.svg"><source media="(prefers-color-scheme: dark)" srcset="img/activity-dark.svg"><img src="img/activity.svg" alt="14,743 contributions, 11,540 commits, 2,219 pull requests, 162 reviews, 782 issues" width="846"></picture>
 
 ---
 
